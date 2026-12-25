@@ -1,0 +1,42 @@
+{
+  "manifest_version": 2,
+  "name": "Satoriz — masquer les indisponibles",
+  "short_name": "Satoriz Availability",
+  "version": "0.1.0",
+  "description": "Masque localement les produits explicitement marqués comme indisponibles dans les résultats Satoriz.",
+  "permissions": [
+    "storage",
+    "https://click-collect.satoriz.fr/*"
+  ],
+  "browser_action": {
+    "default_title": "Filtrer les produits indisponibles",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://click-collect.satoriz.fr/*"
+      ],
+      "js": [
+        "src/availability.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "satoriz-availability@example.com",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  }
+}
