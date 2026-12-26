@@ -29,6 +29,21 @@ h1 {
   margin-top: 3px;
 }
 
+#clear-cart {
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  color: #b3261e;
+  cursor: pointer;
+  margin-top: 16px;
+  padding: 8px 12px;
+}
+
+#clear-cart:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
 #status {
   font-size: 0.9rem;
   font-weight: 600;

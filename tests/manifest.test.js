@@ -9,8 +9,11 @@ const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "u
 test("le manifeste cible uniquement le click & collect Satoriz", () => {
   assert.deepEqual(manifest.permissions, ["storage", "https://click-collect.satoriz.fr/*"]);
   assert.deepEqual(manifest.content_scripts[0].matches, ["https://click-collect.satoriz.fr/*"]);
-  assert.equal(manifest.content_scripts[0].js[0], "src/availability.js");
-  assert.equal(manifest.content_scripts[0].js[1], "src/content.js");
+  assert.deepEqual(manifest.content_scripts[0].js, [
+    "src/availability.js",
+    "src/cart.js",
+    "src/content.js"
+  ]);
 });
 
 test("le manifeste déclare ne collecter aucune donnée", () => {
@@ -31,7 +34,9 @@ test("les fichiers déclarés par le manifeste existent", () => {
   }
 });
 
-test("le contenu ne contient aucun envoi réseau", () => {
-  const source = fs.readFileSync(path.join(root, "src/content.js"), "utf8");
-  assert.equal(/fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket/.test(source), false);
+test("les scripts de contenu ne contiennent aucun envoi réseau", () => {
+  for (const file of manifest.content_scripts[0].js) {
+    const source = fs.readFileSync(path.join(root, file), "utf8");
+    assert.equal(/fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket/.test(source), false, file);
+  }
 });

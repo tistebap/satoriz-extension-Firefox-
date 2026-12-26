@@ -2,6 +2,7 @@
   "use strict";
 
   const api = globalThis.SatorizAvailability;
+  const cartApi = globalThis.SatorizCart;
   const hiddenClass = "satoriz-availability-hidden";
   const hiddenAttribute = "data-satoriz-availability-hidden";
   let enabled = true;
@@ -73,6 +74,22 @@
       "data-tooltip",
       "data-label"
     ]
+  });
+
+  browser.runtime.onMessage.addListener((message) => {
+    if (message?.type !== "satoriz-clear-cart") {
+      return undefined;
+    }
+    if (!cartApi.isCartPath(globalThis.location?.pathname)) {
+      return Promise.resolve({ ok: false, error: "Ouvrez la page Mon panier." });
+    }
+    return cartApi.clearCart(document).then((result) => ({
+      ok: true,
+      ...result
+    })).catch((error) => ({
+      ok: false,
+      error: error?.message || "La suppression du panier a échoué."
+    }));
   });
 
   browser.storage.onChanged.addListener((changes, areaName) => {
