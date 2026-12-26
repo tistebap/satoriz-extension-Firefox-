@@ -3,7 +3,7 @@
   "name": "Satoriz — masquer les indisponibles",
   "short_name": "Satoriz Availability",
   "version": "0.1.0",
-  "description": "Masque localement les produits explicitement marqués comme indisponibles dans les résultats Satoriz.",
+  "description": "Masque les produits indisponibles et permet de vider le panier Satoriz après confirmation.",
   "permissions": [
     "storage",
     "https://click-collect.satoriz.fr/*"
@@ -19,6 +19,7 @@
       ],
       "js": [
         "src/availability.js",
+        "src/cart.js",
         "src/content.js"
       ],
       "css": [
