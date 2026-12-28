@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Filtre Satoriz</title>
     <link rel="stylesheet" href="popup.css">
+    <script src="src/cart.js" defer></script>
     <script src="popup.js" defer></script>
   </head>
   <body>
@@ -14,8 +15,12 @@
         <input id="enabled" type="checkbox">
         <span>Masquer les produits indisponibles</span>
       </label>
+      <button id="export-cart" type="button">Exporter mon panier</button>
+      <button id="import-cart" type="button">Importer une liste à ajouter</button>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+      <button id="clear-cart" type="button">Vider le panier</button>
       <p id="status" role="status" aria-live="polite"></p>
-      <p class="details">Le filtre utilise uniquement les mentions de disponibilité affichées dans la page. Aucune donnée n’est collectée ou transmise.</p>
+      <p class="details">Le filtre est local. L’export et l’import utilisent un fichier JSON du panier ; l’import demande confirmation et aucun paiement n’est effectué.</p>
     </main>
   </body>
 </html>

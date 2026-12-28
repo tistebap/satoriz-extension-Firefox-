@@ -2,12 +2,21 @@
   "manifest_version": 2,
   "name": "Satoriz — masquer les indisponibles",
   "short_name": "Satoriz Availability",
-  "version": "0.1.0",
-  "description": "Masque localement les produits explicitement marqués comme indisponibles dans les résultats Satoriz.",
+  "version": "0.3.0",
+  "description": "Masque les produits indisponibles et permet de gérer le panier Satoriz après confirmation.",
   "permissions": [
     "storage",
+    "downloads",
+    "tabs",
     "https://click-collect.satoriz.fr/*"
   ],
+  "background": {
+    "scripts": [
+      "src/cart.js",
+      "background.js"
+    ],
+    "persistent": true
+  },
   "browser_action": {
     "default_title": "Filtrer les produits indisponibles",
     "default_popup": "popup.html"
@@ -19,6 +28,7 @@
       ],
       "js": [
         "src/availability.js",
+        "src/cart.js",
         "src/content.js"
       ],
       "css": [
