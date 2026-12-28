@@ -11,9 +11,9 @@ Le commanditaire indique disposer de l’autorisation nécessaire pour cette pre
 - prend en charge les attributs de disponibilité explicitement définis à `false` ou à une valeur de rupture ;
 - traite les résultats ajoutés ou modifiés dynamiquement avec un `MutationObserver` ;
 - permet d’activer ou de désactiver le filtre depuis le popup de l’extension ;
-- permet de vider tout le panier depuis le popup après confirmation, en utilisant les boutons de suppression de la page `/panier` ;
-- exporte le panier au format JSON depuis la page `/panier` ;
-- importe un fichier JSON exporté et ajoute ses articles via les pages produit du site.
+- permet de vider tout le panier depuis le popup ou la barre d’actions de `/panier`, après confirmation, en utilisant les boutons de suppression de la page ;
+- exporte le panier au format JSON depuis le popup ou directement depuis `/panier` ;
+- importe un fichier JSON exporté depuis le popup ou `/panier` et ajoute ses articles via les pages produit du site.
 
 Le filtre ne déduit pas une rupture depuis un prix absent ou depuis un bouton désactivé seul. Une mention comme « Quantité non disponible en magasin », qui peut correspondre à une limite de panier, ne suffit pas à masquer une carte.
 
@@ -65,4 +65,4 @@ Le workflow `.github/workflows/build.yml` installe les dépendances, exécute le
 
 La détection dépend du balisage et des libellés actuellement utilisés par Satoriz. Elle ne consulte pas d’API privée et ne peut pas déterminer une indisponibilité que le site n’affiche pas. Toute évolution du site peut nécessiter une adaptation des sélecteurs.
 
-Le vidage, l’export et l’import dépendent des contrôles affichés par le site. L’import ouvre des onglets temporaires pour les pages produit puis rouvre `/panier` ; il peut signaler des articles non ajoutés si le site refuse l’opération.
+Le vidage, l’export et l’import dépendent des contrôles affichés par le site. La barre d’actions apparaît sur `/panier` près du titre « Mon panier » ; l’import reste disponible lorsque le panier est vide. L’import ouvre des onglets temporaires pour les pages produit puis rouvre `/panier` ; il peut signaler des articles non ajoutés si le site refuse l’opération.

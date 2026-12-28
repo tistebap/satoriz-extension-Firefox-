@@ -71,7 +71,29 @@
     }
   }
 
+  async function downloadCart(items) {
+    const blob = new Blob([cartApi.serializeCart(items)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    try {
+      await browser.downloads.download({
+        url,
+        filename: "satoriz-panier.json",
+        saveAs: true
+      });
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
   browser.runtime.onMessage.addListener((message) => {
+    if (message?.type === "satoriz-download-cart") {
+      return downloadCart(message.items)
+        .then(() => ({ ok: true }))
+        .catch((error) => ({
+          ok: false,
+          error: error?.message || "L’export du panier a échoué."
+        }));
+    }
     if (message?.type !== "satoriz-import-cart") {
       return undefined;
     }
