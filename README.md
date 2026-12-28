@@ -59,7 +59,7 @@ npx --yes web-ext@10.10.0 build --artifacts-dir artifacts
 
 ## CI
 
-Le workflow `.github/workflows/build.yml` installe les dépendances, exécute les vérifications et les tests, lint l’extension, construit son archive ZIP et la publie comme artifact GitHub Actions.
+Le workflow `.github/workflows/build.yml` installe les dépendances, exécute les vérifications et les tests, lint l’extension, construit son archive ZIP puis en extrait le contenu à la racine de l’artifact GitHub Actions. `manifest.json` est ainsi présent à la racine du package publié.
 
 ## Limites
 

@@ -31,9 +31,15 @@ jobs:
         run: npx --yes web-ext@10.10.0 lint
       - name: Build extension
         run: npx --yes web-ext@10.10.0 build --artifacts-dir artifacts
+      - name: Prepare extension artifact
+        run: |
+          rm -rf package
+          mkdir -p package
+          unzip -q artifacts/*.zip -d package
+          test -f package/manifest.json
       - name: Upload extension
         uses: actions/upload-artifact@v4
         with:
           name: satoriz-firefox-extension
-          path: artifacts/*.zip
+          path: package/
           if-no-files-found: error
