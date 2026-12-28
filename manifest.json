@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "Satoriz — masquer les indisponibles",
   "short_name": "Satoriz Availability",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Masque les produits indisponibles et permet de gérer le panier Satoriz après confirmation.",
   "permissions": [
     "storage",
