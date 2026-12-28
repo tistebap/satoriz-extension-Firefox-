@@ -29,17 +29,25 @@ h1 {
   margin-top: 3px;
 }
 
-#clear-cart {
+#clear-cart,
+#export-cart,
+#import-cart {
   background: transparent;
   border: 1px solid currentColor;
   border-radius: 8px;
-  color: #b3261e;
   cursor: pointer;
   margin-top: 16px;
   padding: 8px 12px;
+  width: 100%;
 }
 
-#clear-cart:disabled {
+#clear-cart {
+  color: #b3261e;
+}
+
+#clear-cart:disabled,
+#export-cart:disabled,
+#import-cart:disabled {
   cursor: wait;
   opacity: 0.6;
 }

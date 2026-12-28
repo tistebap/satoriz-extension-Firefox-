@@ -76,20 +76,36 @@
     ]
   });
 
+  function cartResponse(callback) {
+    return Promise.resolve()
+      .then(callback)
+      .then((result) => ({ ok: true, ...result }))
+      .catch((error) => ({
+        ok: false,
+        error: error?.message || "L’action sur le panier a échoué."
+      }));
+  }
+
   browser.runtime.onMessage.addListener((message) => {
-    if (message?.type !== "satoriz-clear-cart") {
-      return undefined;
+    if (message?.type === "satoriz-export-cart") {
+      if (!cartApi.isCartPath(globalThis.location?.pathname)) {
+        return Promise.resolve({ ok: false, error: "Ouvrez la page Mon panier." });
+      }
+      return cartResponse(() => ({ items: cartApi.getCartItems(document) }));
     }
-    if (!cartApi.isCartPath(globalThis.location?.pathname)) {
-      return Promise.resolve({ ok: false, error: "Ouvrez la page Mon panier." });
+    if (message?.type === "satoriz-add-cart-item") {
+      if (!cartApi.isProductPath(globalThis.location?.pathname)) {
+        return Promise.resolve({ ok: false, error: "La page produit est introuvable." });
+      }
+      return cartResponse(() => cartApi.addCartItem(document, message.item));
     }
-    return cartApi.clearCart(document).then((result) => ({
-      ok: true,
-      ...result
-    })).catch((error) => ({
-      ok: false,
-      error: error?.message || "La suppression du panier a échoué."
-    }));
+    if (message?.type === "satoriz-clear-cart") {
+      if (!cartApi.isCartPath(globalThis.location?.pathname)) {
+        return Promise.resolve({ ok: false, error: "Ouvrez la page Mon panier." });
+      }
+      return cartResponse(() => cartApi.clearCart(document));
+    }
+    return undefined;
   });
 
   browser.storage.onChanged.addListener((changes, areaName) => {

@@ -1,0 +1,39 @@
+name: Build extension
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm ci
+      - name: Check syntax
+        run: npm run check
+      - name: Run tests
+        run: npm test
+      - name: Lint extension
+        run: npx --yes web-ext@10.10.0 lint
+      - name: Build extension
+        run: npx --yes web-ext@10.10.0 build --artifacts-dir artifacts
+      - name: Upload extension
+        uses: actions/upload-artifact@v4
+        with:
+          name: satoriz-firefox-extension
+          path: artifacts/*.zip
+          if-no-files-found: error
